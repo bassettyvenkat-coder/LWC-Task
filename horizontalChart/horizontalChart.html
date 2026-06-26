@@ -1,0 +1,38 @@
+<template>
+    <lightning-card
+        title="Opportunity Stage Distribution"
+        icon-name="standard:opportunity">
+
+        <div class="opp-dist-container">
+            <template if:true={chartData}>
+                <template
+                    for:each={chartData}
+                    for:item="item">
+
+                    <div
+                        key={item.stage}
+                        class="opp-dist-row">
+
+                        <div class="opp-dist-header">
+                            <span class="opp-dist-stage">
+                                {item.stage}
+                            </span>
+                            <span class="opp-dist-value">
+                                {item.count} ({item.percent}%)
+                            </span>
+                        </div>
+
+                        <div class="opp-dist-progress">
+                            <div
+                                class="opp-dist-progress-fill"
+                                style={item.style}>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

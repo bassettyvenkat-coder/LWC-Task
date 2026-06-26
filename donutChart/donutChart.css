@@ -1,0 +1,123 @@
+.opp-chart-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 24px;
+}
+
+.opp-chart-section {
+    width: 35%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.opp-chart-wrapper {
+    position: relative;
+    width: 240px;
+    height: 240px;
+}
+
+.opp-donut {
+    width: 240px;
+    height: 240px;
+}
+
+.opp-donut-bg {
+    fill: none;
+    stroke: #ECEFF1;
+    stroke-width: 3;
+}
+
+.opp-center-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.opp-total-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1;
+}
+
+.opp-total-label {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #6B7280;
+}
+
+.opp-legend {
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.opp-legend-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    transition: .25s;
+}
+
+.opp-legend-row:hover {
+    background: #F8FAFC;
+}
+
+.opp-legend-left {
+    display: flex;
+    align-items: center;
+}
+
+.opp-legend-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.opp-legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.opp-legend-stage {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.opp-legend-count {
+    width: 35px;
+    text-align: right;
+    font-weight: 700;
+    color: #111827;
+}
+
+.opp-legend-percent {
+    width: 50px;
+    text-align: right;
+    color: #2563EB;
+    font-weight: 700;
+}
+
+@media(max-width: 900px) {
+    .opp-chart-container {
+        flex-direction: column;
+    }
+    .opp-chart-section,
+    .opp-legend {
+        width: 100%;
+    }
+}

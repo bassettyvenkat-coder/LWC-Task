@@ -1,0 +1,110 @@
+<template>
+
+<div class="dashboard">
+
+    <!-- Header -->
+
+    <lightning-card
+        title="Interactive Sales Dashboard"
+        icon-name="standard:dashboard">
+
+        <template if:true={metrics}>
+
+            <!-- KPI Cards -->
+
+            <div class="cards">
+
+                <c-metric-card
+title="Accounts"
+value={metrics.totalAccounts}
+icon-name="standard:account"
+color="purple"
+trend="14">
+</c-metric-card>
+
+<c-metric-card
+title="Opportunities"
+value={metrics.totalOpportunities}
+icon-name="standard:opportunity"
+color="orange"
+trend="8">
+</c-metric-card>
+
+<c-metric-card
+title="Open Opps"
+value={metrics.openOpportunities}
+icon-name="standard:lead"
+color="blue"
+trend="5">
+</c-metric-card>
+
+<c-metric-card
+title="Revenue"
+value={metrics.totalRevenue}
+icon-name="standard:currency"
+color="green"
+trend="18">
+</c-metric-card>
+
+            </div>
+
+            <!-- Filter -->
+
+            <div class="section">
+
+                <c-dashboard-filters
+                    onstagechange={handleStageChange}>
+                </c-dashboard-filters>
+
+            </div>
+
+            <!-- Charts -->
+
+            <div class="chartRow">
+
+                <div class="chartCard">
+
+                    <c-donut-chart
+                        stage-name={selectedStage}>
+                    </c-donut-chart>
+
+                </div>
+
+                <div class="chartCard">
+
+                    <c-horizontal-chart
+                        stage-name={selectedStage}>
+                    </c-horizontal-chart>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom -->
+
+            <div class="bottomRow">
+
+                <div class="mapCard">
+
+                    <c-account-map>
+                    </c-account-map>
+
+                </div>
+                
+                <div class="customerCard">
+
+                    <c-customer-list>
+                    </c-customer-list>
+
+                </div>
+            
+
+            </div>
+
+        </template>
+
+    </lightning-card>
+
+</div>
+
+</template>

@@ -1,0 +1,61 @@
+.container{
+
+    padding:15px;
+
+}
+
+.customerCard{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    margin-bottom:12px;
+
+    background:#f8f9fc;
+
+    transition:.3s;
+
+}
+
+.customerCard:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 6px 15px rgba(0,0,0,.15);
+
+}
+
+.left{
+
+    margin-right:12px;
+
+}
+
+.middle{
+
+    flex:1;
+
+}
+
+.name{
+
+    font-weight:600;
+
+    font-size:14px;
+
+}
+
+.location{
+
+    color:#777;
+
+    font-size:12px;
+
+}

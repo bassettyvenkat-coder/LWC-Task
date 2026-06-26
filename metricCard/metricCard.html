@@ -1,0 +1,45 @@
+<template>
+
+    <div class={cardClass}>
+
+        <div class="header">
+
+            <div class="iconCircle">
+
+                <lightning-icon
+                    icon-name={iconName}
+                    size="medium"
+                    alternative-text={title}>
+                </lightning-icon>
+
+            </div>
+
+            <div class="trend">
+
+                ▲ {trend}%
+
+            </div>
+
+        </div>
+
+        <div class="title">
+
+            {title}
+
+        </div>
+
+        <div class="value">
+
+            {formattedValue}
+
+        </div>
+
+        <div class="footer">
+
+            Updated just now
+
+        </div>
+
+    </div>
+
+</template>

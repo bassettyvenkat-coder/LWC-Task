@@ -1,0 +1,63 @@
+<template>
+
+    <lightning-card
+        title="Top Customers"
+        icon-name="standard:account">
+
+        <div class="container">
+
+            <template
+                if:true={accounts}>
+
+                <template
+                    for:each={accounts}
+                    for:item="acc">
+
+                    <div
+                        key={acc.accountName}
+                        class="customerCard">
+
+                        <div class="left">
+
+                            <lightning-icon
+                                icon-name="standard:account"
+                                size="small">
+                            </lightning-icon>
+
+                        </div>
+
+                        <div class="middle">
+
+                            <div class="name">
+
+                                {acc.accountName}
+
+                            </div>
+
+                            <div class="location">
+
+                                {acc.city}, {acc.state}
+
+                            </div>
+
+                        </div>
+
+                        <div class="right">
+
+                            <lightning-badge
+                                label={acc.type}>
+                            </lightning-badge>
+
+                        </div>
+
+                    </div>
+
+                </template>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+
+</template>

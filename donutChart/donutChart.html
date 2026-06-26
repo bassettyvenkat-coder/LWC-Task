@@ -1,0 +1,80 @@
+<template>
+    <lightning-card
+        title="Opportunity Pipeline"
+        icon-name="standard:opportunity">
+
+        <div class="opp-chart-container">
+
+            <div class="opp-chart-section">
+                <div class="opp-chart-wrapper">
+                    <svg class="opp-donut" viewBox="0 0 42 42">
+                        <circle
+                            class="opp-donut-bg"
+                            cx="21"
+                            cy="21"
+                            r="15.915">
+                        </circle>
+
+                        <template
+                            for:each={segments}
+                            for:item="seg">
+                            <circle
+                                key={seg.stage}
+                                cx="21"
+                                cy="21"
+                                r="15.915"
+                                fill="transparent"
+                                stroke={seg.color}
+                                stroke-width="3"
+                                stroke-dasharray={seg.dashArray}
+                                stroke-dashoffset={seg.offset}
+                                transform="rotate(-90 21 21)">
+                            </circle>
+                        </template>
+                    </svg>
+
+                    <div class="opp-center-text">
+                        <div class="opp-total-number">
+                            {total}
+                        </div>
+                        <div class="opp-total-label">
+                            Opportunities
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="opp-legend">
+                <template
+                    for:each={segments}
+                    for:item="seg">
+                    <div
+                        key={seg.stage}
+                        class="opp-legend-row">
+
+                        <div class="opp-legend-left">
+                            <span
+                                class="opp-legend-dot"
+                                style={seg.dotStyle}>
+                            </span>
+                            <span class="opp-legend-stage">
+                                {seg.stage}
+                            </span>
+                        </div>
+
+                        <div class="opp-legend-right">
+                            <span class="opp-legend-count">
+                                {seg.count}
+                            </span>
+                            <span class="opp-legend-percent">
+                                {seg.percent}%
+                            </span>
+                        </div>
+
+                    </div>
+                </template>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>
